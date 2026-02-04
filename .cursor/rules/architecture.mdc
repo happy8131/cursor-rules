@@ -1,0 +1,42 @@
+---
+description: Architecture and structure for Spend Sentry Mobile
+globs: src/**/*
+alwaysApply: true
+---
+
+# 🏗️ Architecture Rules
+
+## Project Overview
+
+Spend Sentry is a **personal expense tracking PWA** built with React + Vite + TypeScript, backed by Supabase for auth and database.
+
+## Directory Structure
+
+| Path | Purpose |
+|------|---------|
+| `src/components/` | Feature/business components (AuthWrapper, ExpenseList, etc.) |
+| `src/components/ui/` | shadcn/ui primitives—do not modify directly |
+| `src/hooks/` | Custom hooks (useExpenses, useAuth, use-toast) |
+| `src/integrations/supabase/` | Supabase client and DB types |
+| `src/lib/` | Shared utilities (e.g., cn) |
+| `src/pages/` | Route-level components (Auth, Index, NotFound) |
+| `src/types/` | Domain types (Expense, etc.) |
+| `src/utils/` | Helper functions (authUtils) |
+
+## Data Flow
+
+- **Auth**: Supabase Auth + `AuthWrapper` for route protection. Call `cleanupAuthState()` before sign-in/sign-up and on logout.
+- **Server state**: TanStack Query for fetching and mutations (e.g., `useExpenses`).
+- **Supabase**: RLS policies enforce `user_id` scoping; always attach `user_id` when inserting expenses.
+
+## Routing
+
+- `/auth` → Auth (login, signup, password reset)
+- `/` → Index (main dashboard with tabs)
+- `*` → NotFound
+
+## Conventions
+
+- Use `@/` path alias for imports (e.g., `@/components`, `@/hooks`).
+- Keep pages thin; move logic into hooks and components.
+- Import Supabase client from `@/integrations/supabase/client`.

@@ -1,0 +1,52 @@
+---
+description: Naming, types, and general coding conventions
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+# 📋 Coding Conventions
+
+## Naming
+
+| Type | Convention | Example |
+|------|------------|---------|
+| Components | PascalCase | `AuthWrapper`, `ExpenseForm` |
+| Hooks | camelCase, `use` prefix | `useExpenses`, `useAuth` |
+| Types/Interfaces | PascalCase | `Expense`, `AuthContextType` |
+| Variables/functions | camelCase | `handleSubmit`, `formatCurrency` |
+| Constants | UPPER_SNAKE or PascalCase | `CATEGORIES` |
+
+## TypeScript
+
+- Use strict typing; avoid `any` unless necessary
+- Domain types in `src/types/` (e.g., `Expense`)
+- Supabase DB types in `src/integrations/supabase/types.ts`
+
+## React
+
+- Use **functional components** with hooks
+- Define interfaces for component props
+- Keep components focused; split large ones into smaller pieces
+
+## Supabase Integration
+
+- Get user with `supabase.auth.getUser()` before inserts
+- Attach `user_id` to new expense records
+- Call `cleanupAuthState()` when changing auth state
+- OAuth redirects: `redirectTo: window.location.origin` or `/auth`
+
+## Forms & Validation
+
+- Use React Hook Form + Zod when validation is needed
+- Use toast (Radix or Sonner) for success/error feedback
+
+## Error Handling
+
+- Show user-friendly messages via toast
+- Map Supabase errors to Korean: `Invalid login credentials` → "이메일 또는 비밀번호가 올바르지 않습니다."
+- Log errors with `console.error` for debugging
+
+## Comments
+
+- Prefer English for technical comments
+- Keep comments concise and purposeful

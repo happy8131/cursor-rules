@@ -1,0 +1,44 @@
+---
+description: Styling and UI conventions for Spend Sentry
+globs: src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# 🎨 Styling Rules
+
+## Framework
+
+- **Tailwind CSS** only. No CSS modules or custom CSS except in `index.css` for base styles.
+
+## Design System
+
+### Colors
+- Primary gradient: `from-purple-500 to-blue-500` (buttons, active states)
+- Page background: `bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100`
+- Active tab: `bg-gradient-to-r from-purple-500 to-blue-500 text-white`
+- Destructive: `text-red-500`, `hover:bg-red-50`
+
+### Layout
+- Mobile-first: `max-w-md`, `container mx-auto px-4 py-6`
+- Cards: `rounded-2xl` or `rounded-3xl`, `shadow-sm`, `border border-gray-100`
+
+### Spacing & Typography
+- Sections: `space-y-4`, `space-y-6`
+- Labels: `text-sm font-medium text-gray-700 mb-2`
+- Headings: `text-xl font-bold text-gray-800` or `text-2xl font-bold`
+- Gradient text: `bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent`
+
+## Component Styling
+
+- Use shadcn/ui components from `@/components/ui/`
+- Merge classes with `cn()` from `@/lib/utils`
+- Hover states: `hover:shadow-md`, `transition-all`, `transition-colors`
+- Floating button: `fixed bottom-6 right-6`, gradient, `rounded-full`
+
+## Icons
+
+- Use **Lucide React** (`lucide-react`): Plus, LogOut, Mail, Lock, PieChart, etc.
+
+## Locale
+
+- All user-facing text in **Korean**.
